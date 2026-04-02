@@ -1,0 +1,83 @@
+venv/
+model.safetensors/
+outputs/
+comparison_outputs/
+
+# -------------------------
+# Python basics
+# -------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# -------------------------
+# Virtual environment
+# -------------------------
+venv/
+env/
+.venv/
+
+# -------------------------
+# Jupyter Notebook
+# -------------------------
+.ipynb_checkpoints/
+
+# -------------------------
+# Logs & temp files
+# -------------------------
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# -------------------------
+# Dataset (IMPORTANT)
+# -------------------------
+dataset/
+*.csv
+*.jsonl
+*.parquet
+
+# -------------------------
+# Model files (VERY IMPORTANT)
+# -------------------------
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# -------------------------
+# Outputs & experiments
+# -------------------------
+outputs/
+comparison_outputs/
+
+# -------------------------
+# Config secrets (if any)
+# -------------------------
+.env
+.env.*
+
+# -------------------------
+# Node / frontend (if used)
+# -------------------------
+frontend/node_modules/
+frontend/.next/
+frontend/dist/
+frontend/build/
+
+# -------------------------
+# VS Code / IDE
+# -------------------------
+.vscode/
+.idea/
+
+# -------------------------
+# Shell history / scripts temp
+# -------------------------
+*.sh~
+ML_to_LLM_Dataset_Generator.ipynb
+dataset_downloading.py

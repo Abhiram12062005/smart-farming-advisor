@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts fallback (already loaded via next/font) ── */
+@layer base {
+  :root {
+    --color-bg:       #faf7f2;
+    --color-surface:  #ffffff;
+    --color-border:   #e8e0d4;
+    --color-text:     #1c1810;
+    --color-muted:    #6b6055;
+    --color-accent:   #2d8a2d;
+    --color-accent2:  #b07540;
+    --color-user-bg:  #1f6e1f;
+    --color-user-text:#f0f9f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body), sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar        { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track  { background: transparent; }
+  ::-webkit-scrollbar-thumb  { background: #d4c9b8; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #b8a898; }
+}
+
+/* ── Markdown rendered content ───────────────────────────── */
+@layer components {
+  .prose-farm {
+    @apply text-sm leading-relaxed;
+    color: var(--color-text);
+    font-family: var(--font-body), sans-serif;
+  }
+
+  .prose-farm p {
+    margin-bottom: 0.75rem;
+    line-height: 1.7;
+  }
+
+  .prose-farm p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Bold key–value pairs */
+  .prose-farm strong {
+    color: #1c1810;
+    font-weight: 600;
+  }
+
+  /* Section headings (### from structureResponse) */
+  .prose-farm h1,
+  .prose-farm h2 {
+    font-family: var(--font-display), serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #155415;
+    margin-top: 1.2rem;
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1.5px solid #d8f0d8;
+  }
+
+  .prose-farm h3 {
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1f6e1f;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .prose-farm h4 {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #2d8a2d;
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  /* Bullet and numbered lists */
+  .prose-farm ul,
+  .prose-farm ol {
+    padding-left: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .prose-farm li {
+    margin-bottom: 0.3rem;
+    line-height: 1.6;
+  }
+
+  .prose-farm ul li::marker { color: #45a645; }
+  .prose-farm ol li::marker { color: #b07540; font-weight: 600; }
+
+  /* Nested lists */
+  .prose-farm li ul,
+  .prose-farm li ol { margin-top: 0.25rem; margin-bottom: 0; }
+
+  /* Inline code */
+  .prose-farm code {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.8rem;
+    background: #f0ede8;
+    border: 1px solid #e0d8cc;
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: #8f5e32;
+  }
+
+  /* Code blocks */
+  .prose-farm pre {
+    background: #1c1810;
+    border-radius: 8px;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 0.75rem 0;
+  }
+
+  .prose-farm pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #d4cfb8;
+    font-size: 0.78rem;
+  }
+
+  /* Blockquotes — used for financial summaries */
+  .prose-farm blockquote {
+    border-left: 3px solid #45a645;
+    background: #f0f9f0;
+    padding: 0.6rem 1rem;
+    border-radius: 0 6px 6px 0;
+    margin: 0.75rem 0;
+    font-size: 0.85rem;
+  }
+
+  /* Horizontal rule */
+  .prose-farm hr {
+    border: none;
+    border-top: 1px dashed #d4c9b8;
+    margin: 1rem 0;
+  }
+
+  /* Tables */
+  .prose-farm table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin: 0.75rem 0;
+  }
+
+  .prose-farm th {
+    background: #f0f9f0;
+    color: #155415;
+    font-weight: 600;
+    text-align: left;
+    padding: 0.4rem 0.6rem;
+    border-bottom: 2px solid #a8dba8;
+  }
+
+  .prose-farm td {
+    padding: 0.35rem 0.6rem;
+    border-bottom: 1px solid #e8e0d4;
+    color: #2e1e10;
+  }
+
+  .prose-farm tr:last-child td { border-bottom: none; }
+  .prose-farm tr:hover td     { background: #faf6f0; }
+
+  /* Links */
+  .prose-farm a {
+    color: #2d8a2d;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+/* ── Cursor blink for streaming ──────────────────────────── */
+.streaming-cursor::after {
+  content: '▋';
+  display: inline-block;
+  animation: blink 0.8s step-end infinite;
+  color: #2d8a2d;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Page background texture ─────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(45,138,45,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(176,117,64,0.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#__next, main { position: relative; z-index: 1; }
